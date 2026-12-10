@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="api-base" content="http://localhost:8080/api">
+    <title>CampusTechHub · Talleres y mentorías</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <div id="login-view" class="login">
+        <div class="login-visual">
+            <div class="brand"><span class="brand-mark" aria-hidden="true">C</span>CampusTechHub</div>
+            <div class="art" aria-hidden="true"><i></i><i></i><span class="art-core"><b></b><b></b><b></b><b></b></span><span class="dot one"></span><span class="dot two"></span><span class="dot three"></span></div>
+            <div class="login-intro"><p class="eyebrow">Talleres y mentorías</p><p class="hero-text">Aprendizaje práctico para tu comunidad.</p></div>
+        </div>
+        <main class="login-content">
+            <div class="login-panel">
+                <p class="eyebrow">CampusTechHub</p>
+                <h1>Iniciar sesión</h1>
+                <p class="muted">Ingresa con la cuenta que te asignó tu administrador.</p>
+                <p id="login-message" class="notice" role="alert" hidden></p>
+                <form id="login-form" class="form">
+                    <label>Correo electrónico<input name="email" type="email" placeholder="tu.correo@ejemplo.com" autocomplete="username" maxlength="100" required></label>
+                    <label>Contraseña<input name="password" type="password" autocomplete="current-password" maxlength="72" required></label>
+                    <button class="button primary" type="submit">Iniciar sesión</button>
+                </form>
+            </div>
+        </main>
+    </div>
+    <div id="app-view" class="workspace" hidden>
+        <a class="skip-link" href="#app-main">Ir al contenido</a>
+        <aside class="sidebar">
+            <div class="brand"><span class="brand-mark" aria-hidden="true">C</span>CampusTechHub</div>
+            <nav class="navigation" aria-label="Navegación principal">
+                <button type="button" data-view="catalog">Catálogo</button>
+                <button type="button" data-view="enrollments" data-role="USER" hidden>Mis inscripciones</button>
+                <button type="button" data-view="users" data-role="ADMIN" hidden>Gestión de usuarios</button>
+            </nav>
+            <div class="account">
+                <span id="account-initial" class="avatar" aria-hidden="true"></span>
+                <div class="account-text"><strong id="account-name"></strong><small id="account-role"></small></div>
+                <button type="button" id="logout" class="button logout">Cerrar sesión</button>
+            </div>
+        </aside>
+        <main id="app-main" class="app-content" tabindex="-1">
+            <p id="app-message" class="notice" role="status" hidden></p>
+            <section id="catalog" aria-labelledby="catalog-title">
+                <header class="section-header">
+                    <div><p class="eyebrow">Comunidad académica</p><h1 id="catalog-title">Catálogo de talleres</h1></div>
+                    <button type="button" id="new-workshop" class="button primary" data-role="ADMIN" hidden>Crear taller</button>
+                </header>
+                <form id="filters" class="filters" aria-label="Filtrar talleres">
+                    <label>Estado<select name="status">
+                        <option value="">Todos los estados</option><option value="PROGRAMADO">Programado</option>
+                        <option value="EN_CURSO">En curso</option><option value="FINALIZADO">Finalizado</option>
+                        <option value="CANCELADO">Cancelado</option>
+                    </select></label>
+                    <label>Categoría<input name="category" type="search" maxlength="100" placeholder="Ej. Spring Boot"></label>
+                    <button class="button secondary" type="submit">Aplicar filtros</button>
+                    <button class="button quiet" type="reset">Limpiar</button>
+                </form>
+                <p id="catalog-status" class="results" role="status"></p>
+                <div id="workshops" class="cards"></div>
+            </section>
+            <section id="enrollments" aria-labelledby="enrollments-title" hidden>
+                <header class="section-header"><div><p class="eyebrow">Participación</p><h1 id="enrollments-title">Mis inscripciones</h1></div></header>
+                <p id="enrollments-status" class="results" role="status"></p>
+                <div id="enrollment-list" class="list"></div>
+            </section>
+            <section id="users" aria-labelledby="users-title" hidden>
+                <header class="section-header"><div><p class="eyebrow">Administración</p><h1 id="users-title">Gestión de usuarios</h1></div></header>
+                <div class="panel">
+                    <h2>Crear cuenta</h2>
+                    <form id="user-form" class="form">
+                        <label>Nombre completo<input name="name" autocomplete="off" maxlength="100" required></label>
+                        <label>Correo electrónico<input name="email" type="email" autocomplete="off" maxlength="100" required></label>
+                        <label>Contraseña inicial<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+                        <label>Rol<select name="role"><option value="USER">Participante</option><option value="ADMIN">Administrador</option></select></label>
+                        <p id="user-message" class="notice" role="status" hidden></p>
+                        <button class="button primary" type="submit">Crear cuenta</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+    <dialog id="workshop-dialog" aria-labelledby="workshop-title">
+        <div class="dialog-header"><h2 id="workshop-title"></h2><button type="button" class="button quiet" id="close-dialog">Cerrar</button></div>
+        <div id="workshop-detail" hidden></div>
+        <form id="workshop-form" class="form" hidden>
+            <label>Título<input name="title" maxlength="150" required></label>
+            <label>Descripción<textarea name="description" rows="4" maxlength="250" required></textarea></label>
+            <label>Nombre del mentor<input name="mentorName" maxlength="100" required></label>
+            <label>Categoría<input name="category" maxlength="100" required></label>
+            <div class="form-row">
+                <label>Fecha y hora local<input name="scheduledAt" type="datetime-local" required></label>
+                <label>Capacidad máxima<input name="maxCapacity" type="number" min="1" max="2147483647" step="1" required></label>
+            </div>
+            <button class="button primary" type="submit">Guardar taller</button>
+        </form>
+        <form id="status-form" class="form" hidden>
+            <label>Estado<select name="status">
+                <option value="PROGRAMADO">Programado</option><option value="EN_CURSO">En curso</option>
+                <option value="FINALIZADO">Finalizado</option><option value="CANCELADO">Cancelado</option>
+            </select></label>
+            <button class="button primary" type="submit">Guardar estado</button>
+        </form>
+        <p id="workshop-message" class="notice" role="status" hidden></p>
+    </dialog>
+</body>
+</html>
